@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charles Evans Contracting LLC | Luxury Exterior Construction</title>
+    <!-- Google Fonts for Luxury Aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-index: border-box;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --dark-bg: #0B0C10;
+            --card-bg: #1F2833;
+            --gold-primary: #C5A059;
+            --gold-hover: #E5C17A;
+            --text-light: #F4F4F6;
+            --text-muted: #A9A9A9;
+            --luxury-font: 'Cinzel', serif;
+            --body-font: 'Montserrat', sans-serif;
+            --transition: all 0.4s ease;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            font-family: var(--body-font);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Reusable Components */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .gold-text {
+            color: var(--gold-primary);
+        }
+
+        .section-title {
+            font-family: var(--luxury-font);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: var(--gold-primary);
+            margin: 15px auto 0;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold-primary) 0%, #9A7B3E; 100%);
+            color: #000;
+            padding: 14px 32px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            border: none;
+            border-radius: 0;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.2);
+        }
+
+        .btn-gold:hover {
+            background: linear-gradient(135deg, var(--gold-hover) 0%, var(--gold-primary) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(197, 160, 89, 0.4);
+        }
+
+        /* Header / Navigation */
+        header {
+            background-color: rgba(11, 12, 16, 0.95);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: var(--text-light);
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            border: 1px solid var(--gold-primary);
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-family: var(--luxury-font);
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: var(--text-light);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            color: var(--gold-primary);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--gold-primary);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(11, 12, 16, 0.85), rgba(11, 12, 16, 0.85)), 
+                        url('https://charlesevanscontractingllc.com/wp-content/uploads/2025/09/680302146016.jpg') no-repeat center center/cover;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero-content h1 {
+            font-family: var(--luxury-font);
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            font-weight: 300;
+        }
+
+        /* About Us Section */
+        .about {
+            padding: 100px 0;
+            background-color: var(--dark-bg);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.05);
+        }
+
+        .about-grid {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .about-img {
+            flex: 1;
+            border: 2px solid var(--gold-primary);
+            padding: 10px;
+            background-color: var(--card-bg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background-color: #12141C;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(197, 160, 89, 0.1);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 10px 25px rgba(197, 160, 89, 0.1);
+        }
+
+        .service-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 240px;
+        }
+
+        .service-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-img-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .service-info {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-info h3 {
+            font-family: var(--luxury-font);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .service-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .services-cta-box {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* Customer Reviews */
+        .reviews {
+            padding: 100px 0;
+            background-color: var(--dark-bg);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background-color: var(--card-bg);
+            padding: 35px;
+            border-left: 3px solid var(--gold-primary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .stars {
+            color: var(--gold-primary);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .review-card p {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .reviewer-name {
+            font-family: var(--luxury-font);
+            font-weight: 600;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+        }
+
+        /* FAQs Section */
+        .faqs {
+            padding: 100px 0;
+            background-color: #12141C;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(197, 160, 89, 0.1);
+            margin-bottom: 15px;
+        }
+
+        .faq-question {
+            padding: 22px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .faq-question h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .faq-icon {
+            color: var(--gold-primary);
+            transition: var(--transition);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: rgba(11, 12, 16, 0.4);
+        }
+
+        .faq-answer p {
+            padding: 0 30px 22px 30px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            transition: max-height 0.3s ease-in;
+        }
+
+        /* Footer Section */
+        footer {
+            background-color: #060709;
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(197, 160, 89, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.5fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand h3 {
+            font-family: var(--luxury-font);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .footer-links h4, .footer-contact h4 {
+            font-family: var(--luxury-font);
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .footer-links h4::after, .footer-contact h4::after {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 1px;
+            background-color: var(--gold-primary);
+            margin-top: 8px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--gold-primary);
+            padding-left: 5px;
+        }
+
+        .footer-contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .contact-item i {
+            color: var(--gold-primary);
+            margin-top: 4px;
+            width: 15px;
+        }
+
+        .contact-item a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-item a:hover {
+            color: var(--gold-primary);
+        }
+
+        .copyright-bar {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-grid {
+                flex-direction: column;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none; /* Can be enhanced with a mobile toggle if needed */
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo-area">
+                <img src="https://canva.link/sdvumlnhe9c5bj0" alt="Charles Evans Contracting Logo" class="logo-img" onerror="this.style.display='none'">
+                <span class="brand-name">Charles Evans <span class="gold-text">Contracting</span></span>
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Professional Exterior Construction and <br><span class="gold-text">Improvement Solutions Throughout Minot, ND.</span></h1>
+                <p>Charles Evans Contracting LLC delivers elite commercial and residential exterior architectural transformations across Minot, ND. We fortify your structural shell against extreme North Dakota elements with flawless execution.</p>
+                <a href="https://charlesevanscontractingllc.com/" class="btn-gold">Explore Website</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 30px; justify-content: flex-start;">About Our <span class="gold-text">Firm</span></h2>
+                    <p>Charles Evans Contracting LLC is a full-service exterior construction company serving residential and commercial properties across Minot, ND. We specialize in roofing, siding, gutters, painting, and structural exterior upgrades designed to strengthen and protect buildings in all weather conditions. Our expert team focuses on solving issues such as leaks, aging materials, storm damage, and structural wear with practical, long-lasting solutions.</p>
+                    <p>Every project is managed with specialized planning, professional-grade equipment, and strict safety practices. We follow detailed inspection processes and finishing standards to ensure superior performance and lasting protection for every property we work on.</p>
+                    <a href="https://charlesevanscontractingllc.com/about/" target="_blank" class="btn-gold" style="margin-top: 15px;">Read Full Profile</a>
+                </div>
+                <div class="about-img">
+                    <img src="https://charlesevanscontractingllc.com/wp-content/uploads/2025/09/680305969016.jpg" alt="Luxury Siding Architecture by Charles Evans">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Architectural <span class="gold-text">Services</span></h2>
+            
+            <div class="services-grid">
+                <!-- Service 1: Roofing -->
+                <div class="service-card">
+                    <div class="service-img-wrapper">
+                        <img src="https://charlesevanscontractingllc.com/wp-content/uploads/2025/09/680302146016.jpg" alt="Roofing Systems Installation">
+                    </div>
+                    <div class="service-info">
+                        <h3>Roofing Systems</h3>
+                        <p>Complete structural roofing configurations featuring high-performance impact resilience and heavy-weather defenses customized for commercial and residential estates.</p>
+                    </div>
+                </div>
+
+                <!-- Service 2: LP Smart Siding -->
+                <div class="service-card">
+                    <div class="service-img-wrapper">
+                        <img src="https://charlesevanscontractingllc.com/wp-content/uploads/2025/09/680305969016.jpg" alt="New LP Smart Siding Installation">
+                    </div>
+                    <div class="service-info">
+                        <h3>New LP Smart Siding</h3>
+                        <p>Elite exterior engineered wood profile claddings delivering high-tier thermal protection margins, exceptional durability, and striking luxury curb appeals.</p>
+                    </div>
+                </div>
+
+                <!-- Service 3: Seamless Gutters -->
+                <div class="service-card">
+                    <div class="service-img-wrapper">
+                        <img src="https://charlesevanscontractingllc.com/wp-content/uploads/2025/04/Seamless-Gutters.avif" alt="Seamless Gutters Installation">
+                    </div>
+                    <div class="service-info">
+                        <h3>Seamless Gutters</h3>
+                        <p>Architecturally exact water drainage system layouts preventing foundational degradation, erosion patterns, and exterior dampness points.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="services-cta-box">
+                <a href="https://charlesevanscontractingllc.com/services/" target="_blank" class="btn-gold">Explore All Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="reviews">
+        <div class="container">
+            <h2 class="section-title">Client <span class="gold-text">Reviews</span></h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>"The team executed a flawless LP Smart Siding configuration on our business building. Their precision and premium timeline control stood out completely. The gold standard of contractors in Minot."</p>
+                    <div class="reviewer-name">— Marcus V.</div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>"Fitted seamless gutters and completed our roofing profile upgrade beautifully within days. Absolute asset protection against our tough winter seasons. Fast, transparent, and incredibly high-end."</p>
+                    <div class="reviewer-name">— Eleanor R.</div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>"Charles Evans Contracting has completed multiple architectural upgrades across my commercial strip centers. Their work stands up to extreme hail and freezing conditions perfectly."</p>
+                    <div class="reviewer-name">— Jameson K.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQs Section -->
+    <section class="faqs">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked <span class="gold-text">Questions</span></h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What areas do you actively service?</h3>
+                        <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We provide full-service exterior construction and architectural improvements to residential and commercial entities across Minot, ND, and surrounding areas.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Why do you recommend LP Smart Siding profiles?</h3>
+                        <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>LP Smart Siding uses advanced engineered wood technologies that withstand high moisture impacts, strong hail cycles, and severe temperature drops significantly better than traditional vinyl solutions.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Are your seamless gutters customized on-site?</h3>
+                        <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, all gutter runs are precisely rolled and fabricated on-site to match the exact architectural margins of your structural outline, ensuring absolute leak prevention.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: Brand Info -->
+                <div class="footer-brand">
+                    <h3>Charles Evans <span class="gold-text">Contracting</span></h3>
+                    <p>Delivering dependable exterior construction solutions through expert workmanship, durable materials, and carefully planned project execution.</p>
+                </div>
+                
+                <!-- Column 2: Quick Links -->
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Contact Info -->
+                <div class="footer-contact">
+                    <h4>Contact Information</h4>
+                    <div class="footer-contact-info">
+                        <div class="contact-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>1940 S Broadway, Minot, ND 58701 USA</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <a href="tel:7013409530">(701) 340-9530</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <a href="mailto:charlesevansnd@yahoo.com">charlesevansnd@yahoo.com</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-clock"></i>
+                            <span>Mon to Sat: 7:00 AM - 10:00 PM<br>Sunday: Closed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright Bar -->
+            <div class="copyright-bar">
+                <p>&copy; 2026 The Ranking Geeks. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive FAQ Accordion Script -->
+    <script>
+        document.querySelectorAll('.faq-question').forEach(item => {
+            item.addEventListener('click', () => {
+                const parent = item.parentElement;
+                parent.classList.toggle('active');
+                
+                // Collapse sibling FAQ elements
+                document.querySelectorAll('.faq-item').forEach(sibling => {
+                    if (sibling !== parent) {
+                        sibling.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
